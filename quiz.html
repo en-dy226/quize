@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="am">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes"
+    />
+    <meta
+      name="description"
+      content="Ethiopian Music Theory - Scale Identification Quiz"
+    />
+    <meta name="theme-color" content="#667eea" />
+    <title>ፈተና - Quiz</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <button
+      class="mobile-menu-toggle"
+      onclick="toggleMobileMenu()"
+      aria-label="Toggle Menu"
+    >
+      ☰
+    </button>
+
+    <div class="mobile-overlay" onclick="closeMobileMenu()"></div>
+
+    <nav class="sidebar" id="sidebar">
+      <div class="logo">
+        <h2>የዜማ ትምህርት</h2>
+        <p>Ethiopian Music Quiz</p>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="quiz.html" class="nav-link active">ፈተና (Quiz)</a></li>
+      </ul>
+    </nav>
+
+    <main class="content">
+      <header class="page-header">
+        <h1>ፈተና - የቅኝት መለያ ልምምድ</h1>
+        <p class="subtitle">Scale Identification Quiz</p>
+      </header>
+
+      <section id="quiz" class="section">
+        <div class="card">
+          <div class="quiz-intro">
+            <p>የኢትዮጵያ ቅኝቶችን በመስማት እና በማየት ለመለየት ችሎታዎን ይፈትሹ!</p>
+            <p style="color: #666; font-size: 0.9rem">
+              Test your ability to identify Ethiopian scales!
+            </p>
+          </div>
+
+          <div class="quiz-tabs">
+            <button
+              class="quiz-tab active"
+              onclick="switchQuizMode('listening')"
+            >
+              🎵 የማዳመጥ ፈተና
+            </button>
+            <button class="quiz-tab" onclick="switchQuizMode('visual')">
+              👁️ የእይታ ፈተና
+            </button>
+            <button class="quiz-tab" onclick="switchQuizMode('formula')">
+              📐 የቀመር ፈተና
+            </button>
+          </div>
+
+          <div id="listeningQuiz" class="quiz-content active">
+            <div class="quiz-header">
+              <h3>የማዳመጥ ፈተና</h3>
+              <div class="quiz-stats">
+                <span>ጥያቄ: <strong id="listenQuestionNum">1</strong>/10</span>
+                <span>ውጤት: <strong id="listenScore">0</strong></span>
+              </div>
+            </div>
+
+            <div class="quiz-question-box">
+              <div class="question-number">
+                ጥያቄ <span id="listenCurrentQ">1</span>
+              </div>
+              <h3 class="question-text">ይህን ቅኝት ያድምጡ እና ይለዩት</h3>
+              <p class="question-subtitle">
+                Listen to this scale and identify it
+              </p>
+              <button class="play-quiz-btn" onclick="playQuizScale()">
+                🔊 ቅኝቱን ያድምጡ
+              </button>
+            </div>
+
+            <div class="quiz-options">
+              <button
+                class="quiz-option"
+                onclick="
+                  checkAnswer('listening', 'tizita');
+                  return false;
+                "
+              >
+                <span class="option-label">A</span>
+                <span class="option-text">ትዝታ</span>
+              </button>
+              <button
+                class="quiz-option"
+                onclick="
+                  checkAnswer('listening', 'anchi');
+                  return false;
+                "
+              >
+                <span class="option-label">B</span>
+                <span class="option-text">አንቺ ሆዬ</span>
+              </button>
+              <button
+                class="quiz-option"
+                onclick="
+                  checkAnswer('listening', 'ambassel');
+                  return false;
+                "
+              >
+                <span class="option-label">C</span>
+                <span class="option-text">አምባሰል</span>
+              </button>
+              <button
+                class="quiz-option"
+                onclick="
+                  checkAnswer('listening', 'bati');
+                  return false;
+                "
+              >
+                <span class="option-label">D</span>
+                <span class="option-text">ባቲ</span>
+              </button>
+              <button
+                class="quiz-option"
+                onclick="
+                  checkAnswer('listening', 'selamta');
+                  return false;
+                "
+              >
+                <span class="option-label">E</span>
+                <span class="option-text">ሰላምታ</span>
+              </button>
+            </div>
+
+            <div id="listenFeedback" class="quiz-feedback"></div>
+
+            <div class="quiz-action-buttons">
+              <button
+                class="retry-btn"
+                onclick="retryQuestion('listening')"
+                style="display: none"
+              >
+                🔄 እንደገና ይሞክሩ (Try Again)
+              </button>
+              <button
+                class="next-btn"
+                onclick="nextQuestion('listening')"
+                style="display: none"
+              >
+                ቀጣይ ጥያቄ (Next) →
+              </button>
+            </div>
+          </div>
+
+          <div id="visualQuiz" class="quiz-content">
+            <div class="quiz-header">
+              <h3>የእይታ ፈተና</h3>
+              <div class="quiz-stats">
+                <span>ጥያቄ: <strong id="visualQuestionNum">1</strong>/10</span>
+                <span>ውጤት: <strong id="visualScore">0</strong></span>
+              </div>
+            </div>
+
+            <div class="quiz-question-box">
+              <div class="question-number">
+                ጥያቄ <span id="visualCurrentQ">1</span>
+              </div>
+              <h3 class="question-text">ይህ የትኛው ቅኝት ነው?</h3>
+              <p class="question-subtitle">Which scale is this?</p>
+              <div id="visualScaleDisplay" class="visual-scale-display"></div>
+            </div>
+
+            <div class="quiz-options">
+              <button
+                class="quiz-option"
+                onclick="
+                  checkAnswer('visual', 'tizita');
+                  return false;
+                "
+              >
+                <span class="option-label">A</span>
+                <span class="option-text">ትዝታ</span>
+              </button>
+              <button
+                class="quiz-option"
+                onclick="
+                  checkAnswer('visual', 'anchi');
+                  return false;
+                "
+              >
+                <span class="option-label">B</span>
+                <span class="option-text">አንቺ ሆዬ</span>
+              </button>
+              <button
+                class="quiz-option"
+                onclick="
+                  checkAnswer('visual', 'ambassel');
+                  return false;
+                "
+              >
+                <span class="option-label">C</span>
+                <span class="option-text">አምባሰል</span>
+              </button>
+              <button
+                class="quiz-option"
+                onclick="
+                  checkAnswer('visual', 'bati');
+                  return false;
+                "
+              >
+                <span class="option-label">D</span>
+                <span class="option-text">ባቲ</span>
+              </button>
+              <button
+                class="quiz-option"
+                onclick="
+                  checkAnswer('visual', 'selamta');
+                  return false;
+                "
+              >
+                <span class="option-label">E</span>
+                <span class="option-text">ሰላምታ</span>
+              </button>
+            </div>
+
+            <div id="visualFeedback" class="quiz-feedback"></div>
+
+            <div class="quiz-action-buttons">
+              <button
+                class="retry-btn"
+                onclick="retryQuestion('visual')"
+                style="display: none"
+              >
+                🔄 እንደገና ይሞክሩ (Try Again)
+              </button>
+              <button
+                class="next-btn"
+                onclick="nextQuestion('visual')"
+                style="display: none"
+              >
+                ቀጣይ ጥያቄ (Next) →
+              </button>
+            </div>
+          </div>
+
+          <div id="formulaQuiz" class="quiz-content">
+            <div class="quiz-header">
+              <h3>የቀመር ፈተና</h3>
+              <div class="quiz-stats">
+                <span>ጥያቄ: <strong id="formulaQuestionNum">1</strong>/10</span>
+                <span>ውጤት: <strong id="formulaScore">0</strong></span>
+              </div>
+            </div>
+
+            <div class="quiz-question-box">
+              <div class="question-number">
+                ጥያቄ <span id="formulaCurrentQ">1</span>
+              </div>
+              <h3 class="question-text">ይህ ቀመር የትኛውን ቅኝት ይወክላል?</h3>
+              <p class="question-subtitle">
+                Which scale does this formula represent?
+              </p>
+              <div id="formulaDisplay" class="formula-display"></div>
+            </div>
+
+            <div class="quiz-options">
+              <button
+                class="quiz-option"
+                onclick="
+                  checkAnswer('formula', 'tizita');
+                  return false;
+                "
+              >
+                <span class="option-label">A</span>
+                <span class="option-text">ትዝታ</span>
+              </button>
+              <button
+                class="quiz-option"
+                onclick="
+                  checkAnswer('formula', 'anchi');
+                  return false;
+                "
+              >
+                <span class="option-label">B</span>
+                <span class="option-text">አንቺ ሆዬ</span>
+              </button>
+              <button
+                class="quiz-option"
+                onclick="
+                  checkAnswer('formula', 'ambassel');
+                  return false;
+                "
+              >
+                <span class="option-label">C</span>
+                <span class="option-text">አምባሰል</span>
+              </button>
+              <button
+                class="quiz-option"
+                onclick="
+                  checkAnswer('formula', 'bati');
+                  return false;
+                "
+              >
+                <span class="option-label">D</span>
+                <span class="option-text">ባቲ</span>
+              </button>
+              <button
+                class="quiz-option"
+                onclick="
+                  checkAnswer('formula', 'selamta');
+                  return false;
+                "
+              >
+                <span class="option-label">E</span>
+                <span class="option-text">ሰላምታ</span>
+              </button>
+            </div>
+
+            <div id="formulaFeedback" class="quiz-feedback"></div>
+
+            <div class="quiz-action-buttons">
+              <button
+                class="retry-btn"
+                onclick="retryQuestion('formula')"
+                style="display: none"
+              >
+                🔄 እንደገና ይሞክሩ (Try Again)
+              </button>
+              <button
+                class="next-btn"
+                onclick="nextQuestion('formula')"
+                style="display: none"
+              >
+                ቀጣይ ጥያቄ (Next) →
+              </button>
+            </div>
+          </div>
+
+          <div class="quiz-actions">
+            <button
+              class="practice-btn"
+              onclick="
+                if (
+                  confirm(
+                    'ፈተናውን እንደገና ማስጀመር ይፈልጋሉ? (Do you want to restart the quiz?)',
+                  )
+                )
+                  resetQuiz();
+              "
+            >
+              🔄 እንደገና ጀምር (Restart Quiz)
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
